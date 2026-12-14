@@ -129,7 +129,8 @@ export const ADMIN_MSG = {
   SERVER_CONSOLE_HISTORY: "perc.ui.admin.serverconsole@{0} command(s) in history",
 
   /** Auth & MFA Readiness tool (Milestone 1) */
-  AUTH_READINESS_TITLE: "perc.ui.admin.authreadiness@Auth & MFA Readiness",  AUTH_READINESS_DESCRIPTION:
+  AUTH_READINESS_TITLE: "perc.ui.admin.authreadiness@Auth & MFA Readiness",
+  AUTH_READINESS_DESCRIPTION:
     "perc.ui.admin.authreadiness@Inspect transactional auth mail, WebAuthn origins, cluster encryption key fingerprint, schema tables, and account email/MFA coverage before enforcing MFA.",
   AUTH_READINESS_REFRESH: "perc.ui.admin.authreadiness@Refresh",
   AUTH_READINESS_FORBIDDEN:
