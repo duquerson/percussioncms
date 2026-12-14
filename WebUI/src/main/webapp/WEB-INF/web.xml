@@ -303,8 +303,9 @@
     </servlet-mapping>
     <!-- #6140: retired scheduler-console JSF hosts 301 to SPA Admin shell.
          FR-002 ships React-only admin; TasksSection/TaskLogsSection/
-         TaskNotifications/ToolsSection own these surfaces. Kept:
-         console/index/AdminAuthentication, tools ConvertVariant/RxFix (no React
+         TaskNotifications/ToolsSection own these surfaces (#8175 retires
+         console/index: the Server Console tool owns that surface; kept:
+         AdminAuthentication include + tools ConvertVariant/RxFix (no React
          equivalent yet — see #6160 residuals; TaskDetailLog retired in #6160
          via the TaskLogs per-row detail affordance). Both .jsp and .faces spellings
          are mapped: these are JSF views whose live bookmarks are .faces URLs
@@ -391,6 +392,25 @@
     <servlet-mapping>
         <servlet-name>PSRetiredSchedulerAdminRedirect</servlet-name>
         <url-pattern>/ui/admin/TaskNotificationList.faces</url-pattern>
+    </servlet-mapping>
+    <!-- #8175: retired command-console hosts 301 to SPA Admin shell (React
+         Server Console panel owns the surface). Both .jsp and .faces
+         spellings, mirroring the #6140 set above. -->
+    <servlet-mapping>
+        <servlet-name>PSRetiredSchedulerAdminRedirect</servlet-name>
+        <url-pattern>/ui/admin/console.jsp</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>PSRetiredSchedulerAdminRedirect</servlet-name>
+        <url-pattern>/ui/admin/console.faces</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>PSRetiredSchedulerAdminRedirect</servlet-name>
+        <url-pattern>/ui/admin/index.jsp</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>PSRetiredSchedulerAdminRedirect</servlet-name>
+        <url-pattern>/ui/admin/index.faces</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
         <servlet-name>PSRetiredSchedulerAdminRedirect</servlet-name>
@@ -515,6 +535,23 @@
     <servlet-mapping>
         <servlet-name>PSRetiredSchedulerAdminRedirect</servlet-name>
         <url-pattern>/Rhythmyx/ui/admin/tools/ConsistencyCheckerReview.faces</url-pattern>
+    </servlet-mapping>
+    <!-- #8175: same console/index set with the /Rhythmyx prefix (mirrors #6140 note). -->
+    <servlet-mapping>
+        <servlet-name>PSRetiredSchedulerAdminRedirect</servlet-name>
+        <url-pattern>/Rhythmyx/ui/admin/console.jsp</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>PSRetiredSchedulerAdminRedirect</servlet-name>
+        <url-pattern>/Rhythmyx/ui/admin/console.faces</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>PSRetiredSchedulerAdminRedirect</servlet-name>
+        <url-pattern>/Rhythmyx/ui/admin/index.jsp</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>PSRetiredSchedulerAdminRedirect</servlet-name>
+        <url-pattern>/Rhythmyx/ui/admin/index.faces</url-pattern>
     </servlet-mapping>
     <!-- #6139: retired AA workflow dialog-pane JSPs 301 to the SPA editor shell.
          FR-002 ships React-only content editing; EditorWorkflowPanel (EditorHost

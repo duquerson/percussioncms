@@ -350,8 +350,9 @@ describe("PR-5 aggressive index.jsp SPA cutover (retained)", () => {
   it("scheduler-console JSPs are retired; filter+servlet keep bookmark 301 (#6140)", () => {
     // FR-002 React-only mandate: TasksSection/TaskLogsSection/TaskNotifications/
     // ToolsSection own these surfaces. #6160: TaskDetailLog retired — the TaskLogs
-    // per-row detail affordance is its React replacement. Kept (no React
-    // equivalent yet): console, index, AdminAuthentication, tools ConvertVariant/RxFix.
+    // per-row detail affordance is its React replacement. #8175: console + index
+    // retired — the Server Console tool is their React replacement. Kept (no React
+    // equivalent yet): AdminAuthentication include, tools ConvertVariant/RxFix.
     const retiredTop = [
       "ScheduledTask.jsp",
       "ScheduledTaskList.jsp",
@@ -362,6 +363,8 @@ describe("PR-5 aggressive index.jsp SPA cutover (retained)", () => {
       "NoTaskLogSelectionWarning.jsp",
       "TaskNotificationEditor.jsp",
       "TaskNotificationList.jsp",
+      "console.jsp",
+      "index.jsp",
     ];
     const retiredTools = [
       "ConsistencyChecker.jsp",
@@ -375,9 +378,9 @@ describe("PR-5 aggressive index.jsp SPA cutover (retained)", () => {
       expect(existsSync(resolve(webappRoot, `ui/admin/tools/${file}`)), file).toBe(false);
     }
     // Kept scheduler-console pages remain in the distribution.
+    // (AdminAuthentication.jsp is an auth include still referenced by the
+    // live ConvertVariant/RxFix tools — see #8175 notes.)
     const kept = [
-      "ui/admin/console.jsp",
-      "ui/admin/index.jsp",
       "ui/admin/AdminAuthentication.jsp",
       "ui/admin/tools/ConvertVariant.jsp",
       "ui/admin/tools/ConvertVariantResult.jsp",
@@ -411,6 +414,8 @@ describe("PR-5 aggressive index.jsp SPA cutover (retained)", () => {
     }
     expect(webXml).toContain("/ui/admin/ScheduledTaskList.faces");
     expect(webXml).toContain("/ui/admin/TaskDetailLog.faces");
+    expect(webXml).toContain("/ui/admin/console.faces");
+    expect(webXml).toContain("/ui/admin/index.faces");
     expect(webXml).toContain("/ui/admin/tools/ConsistencyChecker.faces");
     // /Rhythmyx-prefixed spellings: PSDispatcherFilter only strips the prefix for
     // its resourcePaths (/cm/ but not /ui/), so prefixed bookmarks need exact mappings.

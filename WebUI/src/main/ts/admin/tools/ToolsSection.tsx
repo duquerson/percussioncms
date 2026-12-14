@@ -21,13 +21,19 @@ import { AdminSectionErrorBoundary } from "../AdminSectionErrorBoundary";
 import { AuthReadinessPanel } from "./AuthReadinessPanel";
 import { ConsistencyChecker } from "./ConsistencyChecker";
 import { SecurityAuditLogViewer } from "./SecurityAuditLogViewer";
+import { ServerConsolePanel } from "./ServerConsolePanel";
 
-export type AdminToolId = "consistency" | "security-audit" | "auth-readiness";
+export type AdminToolId =
+  | "consistency"
+  | "security-audit"
+  | "auth-readiness"
+  | "server-console";
 
 const TOOLS: readonly AdminToolId[] = [
   "security-audit",
   "consistency",
   "auth-readiness",
+  "server-console",
 ];
 
 export function normalizeAdminTool(
@@ -37,7 +43,12 @@ export function normalizeAdminTool(
     return "security-audit";
   }
   const n = raw.trim().toLowerCase();
-  if (n === "consistency" || n === "security-audit" || n === "auth-readiness") {
+  if (
+    n === "consistency" ||
+    n === "security-audit" ||
+    n === "auth-readiness" ||
+    n === "server-console"
+  ) {
     return n;
   }
   return "security-audit";
@@ -96,7 +107,9 @@ export const ToolsSection: React.FC<ToolsSectionProps> = ({
               ? message(ADMIN_MSG.TOOL_SECURITY_AUDIT)
               : id === "consistency"
                 ? message(ADMIN_MSG.TOOL_CONSISTENCY)
-                : message(ADMIN_MSG.TOOL_AUTH_READINESS)}
+                : id === "auth-readiness"
+                  ? message(ADMIN_MSG.TOOL_AUTH_READINESS)
+                  : message(ADMIN_MSG.TOOL_SERVER_CONSOLE)}
           </button>
         ))}
       </div>
@@ -140,6 +153,20 @@ export const ToolsSection: React.FC<ToolsSectionProps> = ({
             label={message(ADMIN_MSG.TOOL_AUTH_READINESS)}
           >
             <AuthReadinessPanel />
+          </AdminSectionErrorBoundary>
+        </div>
+      )}
+      {activeTool === "server-console" && (
+        <div
+          role="tabpanel"
+          id="panel-server-console"
+          aria-labelledby="tab-server-console"
+          data-testid="panel-server-console"
+        >
+          <AdminSectionErrorBoundary
+            label={message(ADMIN_MSG.TOOL_SERVER_CONSOLE)}
+          >
+            <ServerConsolePanel />
           </AdminSectionErrorBoundary>
         </div>
       )}

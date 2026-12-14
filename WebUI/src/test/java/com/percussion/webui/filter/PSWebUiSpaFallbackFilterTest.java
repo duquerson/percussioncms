@@ -304,7 +304,10 @@ public class PSWebUiSpaFallbackFilterTest {
       "DeleteAllTaskLogWarning.jsp",
       "NoTaskLogSelectionWarning.jsp",
       "TaskNotificationEditor.jsp",
-      "TaskNotificationList.jsp"
+      "TaskNotificationList.jsp",
+      "console.jsp",
+      "console.faces",
+      "index.jsp"
     };
     for (String page : pages) {
       assertEquals(
@@ -332,15 +335,13 @@ public class PSWebUiSpaFallbackFilterTest {
               ("/ui/admin/tools/" + tool).toLowerCase()));
     }
     // Kept scheduler-console pages still pass through (null = no redirect).
-    // #6160: TaskDetailLog retired (see pages[] above); console/index/auth include
-    // and ConvertVariant/RxFix tools stay (no React equivalent yet).
-    assertNull(
-        PSWebUiSpaFallbackFilter.buildRetiredJspRedirectLocation(
-            "/ui/admin/console.faces", null));
+    // #6160: TaskDetailLog retired (see pages[] above); #8175: console/index
+    // retired (see pages[] above). The auth include and ConvertVariant/RxFix
+    // tools stay (no React equivalent yet).
     assertNull(
         PSWebUiSpaFallbackFilter.buildRetiredJspRedirectLocation(
             "/ui/admin/tools/RxFix.faces", null));
-    assertFalse(
+    assertTrue(
         PSWebUiSpaFallbackFilter.isRetiredSchedulerAdminJsp("/ui/admin/console.faces"));
     assertFalse(PSWebUiSpaFallbackFilter.isRetiredSchedulerAdminJsp(null));
   }
